@@ -26,7 +26,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -276,8 +279,13 @@ private fun VaultLogCard(
     }
     val (pillColor, pillBg) = VaultPitch.TextPrimary to VaultPitch.SurfaceElevated
 
+    var isExpanded by remember(notification.id) { mutableStateOf(false) }
+
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable { isExpanded = !isExpanded },
         color = VaultPitch.Surface,
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, VaultPitch.Border)
@@ -322,7 +330,9 @@ private fun VaultLogCard(
                     Text(
                         text = notification.text,
                         fontSize = 12.sp,
-                        color = VaultPitch.TextMuted
+                        color = VaultPitch.TextMuted,
+                        maxLines = if (isExpanded) Int.MAX_VALUE else 3,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

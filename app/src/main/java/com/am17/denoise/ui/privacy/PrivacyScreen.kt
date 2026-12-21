@@ -32,13 +32,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -103,6 +104,7 @@ fun PrivacyScreen(
     val coroutineScope = rememberCoroutineScope()
     val clipboardManager = LocalClipboardManager.current
     val context = LocalContext.current
+    var showTelemetryDialog by remember { mutableStateOf(false) }
 
     val copiedMessage = stringResource(R.string.privacy_export_copied)
     val savedMessage = stringResource(R.string.privacy_export_saved)
@@ -242,70 +244,70 @@ fun PrivacyScreen(
                     shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(1.dp, PrivacyPitch.Border)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .padding(end = 12.dp),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                Text(
-                                    text = "Share Anonymous Telemetry",
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = PrivacyPitch.TextPrimary
-                                )
-                                Text(
-                                    text = "Daily Wi-Fi sync · no titles, text, OTPs, or contacts",
-                                    fontSize = 11.sp,
-                                    color = PrivacyPitch.TextMuted
-                                )
-                            }
-                            Switch(
-                                checked = telemetryOptIn,
-                                onCheckedChange = onToggleTelemetryOptIn,
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = PrivacyPitch.Background,
-                                    checkedTrackColor = PrivacyPitch.Teal,
-                                    uncheckedThumbColor = PrivacyPitch.TextMuted,
-                                    uncheckedTrackColor = PrivacyPitch.SurfaceElevated,
-                                    uncheckedBorderColor = PrivacyPitch.Border
-                                )
-                            )
-                        }
-
-                        Box(
+                        Column(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(PrivacyPitch.Background)
-                                .border(1.dp, PrivacyPitch.Border, RoundedCornerShape(8.dp))
-                                .horizontalScroll(rememberScrollState())
-                                .padding(10.dp)
+                                .weight(1f)
+                                .padding(end = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
-                            val idPreview = if (installId.isNotBlank()) installId.take(8) + "…" else "<uuid-v4>"
                             Text(
-                                text = """
-{
-  "install_id": "$idPreview",
-  "app_version": "0.1.0",
-  "batch_date": "YYYY-MM-DD",
-  "device": { "brand", "model", "android_version", "battery_bucket" },
-  "events": [{ "package", "channel_id", "category", "hour_of_day", "count", "opened", "woke_screen" }]
-}
-                                """.trimIndent(),
-                                fontSize = 10.sp,
-                                fontFamily = FontFamily.Monospace,
+                                text = "Share Anonymous Telemetry",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = PrivacyPitch.TextPrimary
+                            )
+                            Text(
+                                text = if (telemetryOptIn) {
+                                    "Enabled · syncing daily on Wi-Fi"
+                                } else {
+                                    "Helps improve spam detection · off by default"
+                                },
+                                fontSize = 11.sp,
                                 color = PrivacyPitch.TextMuted
                             )
+                        }
+                        if (telemetryOptIn) {
+                            OutlinedButton(
+                                onClick = { onToggleTelemetryOptIn(false) },
+                                shape = RoundedCornerShape(8.dp),
+                                border = BorderStroke(1.dp, PrivacyPitch.Border),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = PrivacyPitch.SurfaceElevated,
+                                    contentColor = PrivacyPitch.TextPrimary
+                                ),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = "Disable",
+                                    fontSize = 12.sp,
+                                    fontFamily = FontFamily.SansSerif,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        } else {
+                            Button(
+                                onClick = { showTelemetryDialog = true },
+                                shape = RoundedCornerShape(8.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = PrivacyPitch.Teal,
+                                    contentColor = PrivacyPitch.Background
+                                ),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                            ) {
+                                Text(
+                                    text = "Enable",
+                                    fontSize = 12.sp,
+                                    fontFamily = FontFamily.SansSerif,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
                         }
                     }
                 }
@@ -547,6 +549,62 @@ fun PrivacyScreen(
                 }
             }
         }
+    }
+
+    if (showTelemetryDialog) {
+        AlertDialog(
+            onDismissRequest = { showTelemetryDialog = false },
+            modifier = Modifier.border(1.dp, PrivacyPitch.Border, RoundedCornerShape(16.dp)),
+            containerColor = PrivacyPitch.Surface,
+            titleContentColor = PrivacyPitch.TextPrimary,
+            textContentColor = PrivacyPitch.TextMuted,
+            shape = RoundedCornerShape(16.dp),
+            title = {
+                Text(
+                    text = "Help improve Denoise?",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = PrivacyPitch.TextPrimary
+                )
+            },
+            text = {
+                Text(
+                    text = "This shares anonymous hardware and notification stats (app counts, timing, and open rates) to help detect noisy apps. No personal messages, titles, OTPs, or contacts are ever shared. Would you like to share?",
+                    fontSize = 13.sp,
+                    color = PrivacyPitch.TextMuted
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showTelemetryDialog = false
+                        onToggleTelemetryOptIn(true)
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = PrivacyPitch.Teal,
+                        contentColor = PrivacyPitch.Background
+                    )
+                ) {
+                    Text(
+                        text = "Yes, Share",
+                        fontSize = 12.sp,
+                        fontFamily = FontFamily.SansSerif,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTelemetryDialog = false }) {
+                    Text(
+                        text = "Not Now",
+                        fontSize = 12.sp,
+                        fontFamily = FontFamily.SansSerif,
+                        color = PrivacyPitch.TextMuted
+                    )
+                }
+            }
+        )
     }
 
     val exportResult = exportUiState.exportResult
