@@ -1,0 +1,16 @@
+{
+  "default_excluded_messaging_packages": [
+    "com.whatsapp",
+    "com.whatsapp.w4b",
+    "org.telegram.messenger",
+    "org.telegram.messenger.web",
+    "com.instagram.android",
+    "com.google.android.apps.messaging",
+    "com.samsung.android.messaging",
+    "com.facebook.orca",
+    "com.snapchat.android",
+    "com.discord",
+    "org.thoughtcrime.securesms"
+  ],
+  "notes": "These packages are excluded from Noise Reports and hard-stripped from Anonymized JSON exports by default. Users can toggle additional apps in Settings."
+}

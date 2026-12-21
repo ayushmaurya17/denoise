@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Denoise</string>
+    <string name="listener_service_label">Denoise Silent Logger</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_audit">Audit</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_privacy">Data / Privacy</string>
+
+    <!-- Shared actions & permission -->
+    <string name="action_turn_off">Turn Off</string>
+    <string name="action_close">Close</string>
+    <string name="permission_title">Notification Access Required</string>
+    <string name="permission_description">Denoise runs 100% offline with no internet permission. Grant access so it can log incoming notifications locally for your audit.</string>
+    <string name="permission_grant_button">Grant Access</string>
+    <string name="samsung_one_ui_hint">Samsung One UI tip: enable "Manage notification categories for each app" in Settings → Notifications → Advanced settings so channel shortcuts open directly.</string>
+
+    <!-- Audit tab -->
+    <string name="audit_window_daily">Daily</string>
+    <string name="audit_window_weekly">Weekly</string>
+    <string name="audit_metric_noise">Noise</string>
+    <string name="audit_metric_open_rate">Open rate</string>
+    <string name="audit_metric_woke">Woke screen</string>
+    <string name="audit_percent_value">%1$d%%</string>
+    <string name="audit_peak_hours_title">Peak Noise Hours</string>
+    <string name="audit_peak_hour_label">Peak: %1$02d:00</string>
+    <string name="audit_top_channels_title">Top Noisy Channels</string>
+    <string name="audit_score_label">Score %1$d</string>
+    <string name="audit_channel_counts">%1$d total · %2$d opened</string>
+    <string name="audit_suggested_turn_off">Suggested: Turn Off</string>
+    <string name="audit_empty_message">No noise recorded for this period yet.</string>
+
+    <!-- Vault tab -->
+    <string name="vault_logged_count">%1$d logged locally</string>
+    <string name="vault_empty_listening">Waiting for incoming notifications. Everything stays on this device.</string>
+    <string name="vault_empty_paused">Enable Notification Access above to start logging silently.</string>
+    <string name="vault_empty_filter">No notifications match this category filter.</string>
+    <string name="vault_channel_unknown">default</string>
+    <string name="vault_flag_woke_screen">woke screen</string>
+    <string name="vault_flag_opened">opened</string>
+    <string name="vault_flag_dismissed">dismissed</string>
+
+    <!-- Filter & category labels -->
+    <string name="filter_all">All</string>
+    <string name="category_otp">OTP</string>
+    <string name="category_finance">Finance</string>
+    <string name="category_call_alarm">Call/Alarm</string>
+    <string name="category_message">Personal Message</string>
+    <string name="category_deal">Deal/Offer</string>
+    <string name="category_promo">Promo</string>
+    <string name="category_repetitive">Repetitive</string>
+    <string name="category_system">System</string>
+    <string name="category_other">Other</string>
+
+    <!-- Data / Privacy tab -->
+    <string name="privacy_offline_title">100% Offline Utility</string>
+    <string name="privacy_status_active">Active</string>
+    <string name="privacy_status_paused">Paused</string>
+    <string name="privacy_offline_description">Denoise declares zero INTERNET permission and sends no data anywhere. Protected alerts and messaging apps are kept out of noise stats.</string>
+    <string name="privacy_manage_access">Manage Access</string>
+    <string name="privacy_theme_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="privacy_protected_title">Protected Categories</string>
+    <string name="privacy_protected_description">OTPs &amp; 2FA codes, Bank / UPI transaction alerts, incoming calls, and alarms are always excluded from noise totals and Turn Off suggestions.</string>
+    <string name="privacy_excluded_title">Excluded Messaging Apps</string>
+    <string name="privacy_excluded_description">These packages are skipped before logging and excluded from all reports and future anonymized exports:</string>
+    <string name="privacy_export_title">Anonymized JSON Export</string>
+    <string name="privacy_export_description">Opt-in metadata export only. Excluded messaging apps, protected alerts, titles, text, and keys are hard-stripped. Always review the live JSON preview before copying or saving.</string>
+    <string name="privacy_export_preview_button">Preview JSON</string>
+    <string name="privacy_export_generating">Generating…</string>
+    <string name="privacy_export_dialog_title">Anonymized Export Preview</string>
+    <string name="privacy_export_dialog_hint">Metadata only — no titles, message bodies, phone numbers, or excluded apps.</string>
+    <string name="privacy_export_record_count">%1$d records ready</string>
+    <string name="privacy_export_copy">Copy JSON</string>
+    <string name="privacy_export_save">Save File</string>
+    <string name="privacy_export_copied">Anonymized JSON copied to clipboard.</string>
+    <string name="privacy_export_saved">Export file saved locally.</string>
+    <string name="privacy_export_save_failed">Could not save export file.</string>
+    <string name="privacy_clear_title">Local History</string>
+    <string name="privacy_clear_button">Clear All</string>
+</resources>
